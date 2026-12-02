@@ -252,7 +252,7 @@ footer a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:99
         <b>Zigma Client v2.5.0</b>
         <p>Compatible with Fabric Loader on Minecraft 1.20.4 / 1.20.6 / 1.21. Requires Fabric API.</p>
       </div>
-      <a class="btn main mag" href="#" id="dl-btn">Download zigma-client-2.5.0.jar</a>
+      <a class="btn main mag" href="https://github.com/snxle/zigma/releases/download/v1.1.70/zigma-1.1.70.jar" id="dl-btn">Download zigma-client-2.5.0.jar</a>
     </div>
   </section>
 
@@ -388,15 +388,7 @@ drawModules();
 $('#perf-grid').innerHTML = SITE.performance.map((p,i) => `<article class="card tilt" style="--i:${i}"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></article>`).join('');
 $('#log').innerHTML = SITE.changelog.map((l,i) => `<li style="transition-delay:${i*120}ms"><b>${esc(l.v)}</b><span>${esc(l.t)}</span></li>`).join('');
 
-/* Download button click simulation */
-const toast = $('#toast'); let tt;
-$('#dl-btn').onclick = e => {
-  e.preventDefault();
-  toast.textContent = 'Downloading zigma-client-2.5.0.jar (Universal Fabric)...';
-  toast.classList.add('on');
-  clearTimeout(tt);
-  tt = setTimeout(() => toast.classList.remove('on'), 3000);
-};
+/* Download button links directly to the GitHub release JAR. */
 
 /* Scroll and parallax */
 let mx = 0, my = 0, ticking = false;
